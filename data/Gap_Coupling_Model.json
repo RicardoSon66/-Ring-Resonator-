@@ -1,0 +1,16 @@
+{
+    "A_per_um": 0.5105951885567565,
+    "B_per_um": 7.581920342427846,
+    "RMSE": 0.007539673708095299,
+    "R2_Linear": 0.9904019495234582,
+    "R2_Log": 0.997937037103262,
+    "Mean_Error_pct": 4.581636018065505,
+    "Max_Error_pct": 8.994204190850906,
+    "Valid_Gap_Range_um": [
+        0.1,
+        0.6
+    ],
+    "Reference_Wavelength_um": 1.55,
+    "Waveguide_Width_um": 0.4,
+    "Waveguide_Height_um": 0.22
+}
