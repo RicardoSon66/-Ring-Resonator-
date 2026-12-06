@@ -74,6 +74,8 @@ PhotonForge의 RingModel을 사용하여 위의 세 가지 결합 조건을 비�
 
 또한 Overcoupling에서는 coupling이 증가하였음에도 ER이 감소하고 FWHM은 증가하는 것을 확인하였습니다. 따라서 Q factor 혹은 dip의 깊이만 보고 Under/Overcoupling을 판단하는 것은 어렵습니다.
 
+![Under / Critical / Over Coupling](./figures/Circular_MRR_Coupling_Comparison.png)
+
 ## **2-2. Lorentzian Line Shape와 Q factor**
 
 왜 Ring Resonator의 공진을 Lorentzian 함수로 fitting할 수 있는지 알아보겠습니다.
@@ -157,6 +159,12 @@ $$
 
 Critical coupling의 ER이 손실 증가에 따라 수치상 커지는 현상은 실제 ER 개선으로 해석하지 않았습니다. 이상적인 공진점에서의 투과율은 0이며 유한한 파장 샘플링이 추출된 최소값에 영향을 미칩니다.
 
+![Propagation Loss 이론](./figures/Circular_MRR_Loss_Theory.png)
+
+![Propagation Loss에 따른 Spectrum 비교](./figures/Circular_MRR_Loss_Spectrum_Comparison.png)
+
+![Q factor 및 FWHM 비교](./figures/Circular_MRR_Loss_Quantitative_Analysis.png)
+
 # **4. Local Mode Solver를 통한 Optical Parameter 추출**
 
 이전까지는 Effective index와 Group index를 가정하였는데, 실제 400 nm × 220 nm 도파로 단면에서는 어떠한 값이 나오는지 확인해보겠습니다.
@@ -170,6 +178,10 @@ n_g=n_{\mathrm{eff}}-\lambda\frac{dn_{\mathrm{eff}}}{d\lambda}
 $$
 
 1550 nm, 10 nm 격자에서 TE₀의 $n_{\mathrm{eff}}=2.244531$, $n_g=4.230386$을 얻었습니다. TM₀에서는 각각 1.696437, 3.372552를 얻었습니다.
+
+![TE₀ / TM₀ Mode Profile](./figures/SOI_Waveguide_Mode_Profiles.png)
+
+![Waveguide Dispersion](./figures/SOI_Waveguide_Dispersion.png)
 
 ## **4-1. Grid Convergence**
 
@@ -216,6 +228,8 @@ $$
 | 100% Coupling length (μm) | 13.625738 |
 | 50% Coupling length (μm) | 6.812869 |
 
+![Gap 200 nm에서의 Even / Odd Supermode](./figures/Coupled_Waveguide_Supermodes_Gap200nm.png)
+
 ## **5-1. 수치적 문제점 발견 및 해결**
 
 Gap을 100~600 nm로 Sweep하였을 때 550 nm까지는 결합률이 감소하였으나 600 nm에서는 오히려 증가하였습니다. 격자를 10 nm에서 5 nm로 줄였음에도 불구하고 550~600 nm에서 이상 현상이 남아 있었습니다.
@@ -238,6 +252,8 @@ $$
 | Coupling rate (1/μm) | 0.023469 | 0.005565382 |
 
 대칭 조건 적용 후 좌우 대칭적인 Mode profile을 얻었으며 전체 Gap Sweep에서도 비정상적인 결합률 증가가 사라졌습니다. 다만 대칭 조건에서의 추가적인 격자 수렴성 검증과 수치적 비대칭의 정확한 발생 원인 규명은 남아 있습니다.
+
+![Symmetry Boundary 적용 전후 비교](./figures/Dual_Waveguide_Symmetry_Comparison.png)
 
 ## **5-2. Exponential Fitting**
 
@@ -266,6 +282,8 @@ $$
 | 최대 상대오차 | 8.994204% |
 
 위 오차는 계산된 데이터에 대한 fitting 오차이지 실제 소자와의 오차는 아닙니다.
+
+![Gap–Coupling Exponential Fitting](./figures/Gap_Coupling_Exponential_Fitting.png)
 
 # **6. Circular / Racetrack의 결합 특성 비교**
 
@@ -299,6 +317,10 @@ Racetrack의 Power coupling이 약 5.66배 증가하였음에도 Through dip은 
 
 즉 기존 연구에서 coupling length를 늘리면 ER이 개선된다고 설명하였는데, 이는 Undercoupling에서 Critical coupling으로 접근하는 경우에는 가능하지만 일반적인 결론으로 보기에는 어렵습니다. 기존 Meep 결과의 정확한 원인이나 결합 상태까지 이번 모델로 확정할 수는 없습니다.
 
+![Circular / Racetrack Coupling 비교](./figures/Circular_Racetrack_Coupling_Comparison.png)
+
+![Gap 200 nm에서의 Transmission Spectrum](./figures/Circular_Racetrack_Final_Spectrum.png)
+
 # **7. Critical Coupling을 위한 Gap 역설계**
 
 이제 Gap을 계속 줄이는 것이 아니라 위에서 구한 coupling 모델을 역으로 계산하여 Critical coupling을 만족하는 Gap을 찾았습니다.
@@ -324,6 +346,8 @@ Q factor가 두 구조 모두 약 18만으로 비슷하게 나온 이유는 Crit
 
 또한 위의 최적화된 스펙트럼은 계산된 Critical κ를 직접 입력한 결과로, 예측 Gap에서의 실제 곡선 결합부를 별도의 전자기장 해석으로 검증한 것은 아닙니다.
 
+![Critical Gap 최적화 전후 Spectrum](./figures/MRR_Critical_Gap_Optimization.png)
+
 # **8. 결론 및 한계점**
 
 이번 연구에서는 Local Mode Solver를 통해 도파로의 Effective/Group index와 Supermode 분할을 구한 뒤, Gap–Coupling 관계를 추출하여 PhotonForge의 Compact Model에 연결하였습니다. 이를 통해 단순히 시뮬레이션을 반복하는 방식이 아니라 이론적으로 설계 조건을 예측하고 스펙트럼을 계산하는 과정을 진행할 수 있었습니다.
@@ -343,6 +367,19 @@ Q factor가 두 구조 모두 약 18만으로 비슷하게 나온 이유는 Crit
 
 ## **9. 연구 파일**
 
-이번 README는 수행한 Notebook의 출력 결과를 기반으로 작성하였습니다. PhotonForge 분석 Notebook, CSV, JSON 및 PNG 원본은 로컬에서 생성되었으며 이 문서 갱신 시점에는 아직 저장소에 추가하지 않았습니다.
+이번 연구에 사용한 Notebook 및 결과 파일은 다음과 같습니다. Notebook에는 실행 결과도 포함되어 있으며, 재실행 시 결과 파일은 실행 위치를 기준으로 생성됩니다.
+
+| Notebook | 분석 내용 |
+|---|---|
+| [01_Circular_Ring_Model.ipynb](./notebooks/01_Circular_Ring_Model.ipynb) | 결합 상태 및 RingModel |
+| [02_Propagation_Loss_Sweep.ipynb](./notebooks/02_Propagation_Loss_Sweep.ipynb) | 전파 손실 및 Q factor |
+| [03_Local_Mode_Solver.ipynb](./notebooks/03_Local_Mode_Solver.ipynb) | 모드 및 굴절률 추출 |
+| [04_Gap_Coupling_Analysis.ipynb](./notebooks/04_Gap_Coupling_Analysis.ipynb) | Supermode, 결합률 fitting 및 Critical Gap 설계 |
+
+- [전체 그래프 (PNG)](./figures/)
+- [전체 수치 데이터 (CSV, JSON)](./data/)
+- [Gap–Coupling 모델 파라미터](./data/Gap_Coupling_Model.json)
+- [최종 성능 비교](./data/MRR_Final_Performance_Comparison.csv)
+- [Critical Gap 설계 결과](./data/MRR_Critical_Gap_Optimization.csv)
 
 기존 Meep 분석: [README_Meep.md](./README_Meep.md)
