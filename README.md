@@ -3,23 +3,23 @@
 # **1. 개요**
 이전에는 gdsfactory와 Meep을 사용하여 Circular Ring Resonator와 Racetrack Ring Resonator의 Transmission Spectrum을 분석하였습니다. 당시 원형 Ring에서 공진 dip이 굉장히 얕게 나타났고, Racetrack으로 구조를 변경하였을 때 dip의 깊이가 증가하는 것을 확인하였습니다.
 
-그런데 coupling length가 증가하면 정말 무조건 Extinction Ratio가 증가하는 것일까요? 이번에는 이 부분을 다시 확인하기 위해 단순히 FDTD를 반복하는 것이 아닌, Local Mode Solver를 통해 물리적 파라미터를 추출하고 PhotonForge의 Compact Model에 적용하는 방식으로 분석을 진행하였습니다.
+그런데 coupling length가 증가하면 정말 무조건 Extinction Ratio가 증가하는 것일까요? 이번에는 이 부분을 다시 확인하기 위해 단순히 FDTD를 반복하는 것이 아닌, Mode Solver를 통해 파라미터를 추출하고 PhotonForge의 Compact Model에 적용하는 방식으로 분석을 진행하였습니다.
 
-기존 Meep 연구는 [README_Meep.md](./README_Meep.md)에 보존하였습니다. 이번 연구에서는 3D FDTD를 새로 실행하지 않았으며 Tidy3D Cloud Credit을 사용하지 않았습니다.
+기존 Meep 연구는 [README_Meep.md](./README_Meep.md)에 보존하였습니다. 이번에는 3D FDTD를 새로 실행하지 않았습니다.
 
 ## **1-1. 구조 및 스펙**
 
 | 항목 | Circular | Racetrack |
 |---|---:|---:|
-| Ring radius (중심선) | 5.0 μm | 5.0 μm |
-| Bus–Ring gap (초기) | 0.2 μm | 0.2 μm |
+| Ring radius | 5.0 μm | 5.0 μm |
+| Bus–Ring gap | 0.2 μm | 0.2 μm |
 | Straight coupling length | 0 μm | 3.0 μm |
 | Waveguide width | 0.4 μm | 0.4 μm |
 | Si thickness | 0.22 μm | 0.22 μm |
 | Ring length | 31.4159 μm | 37.4159 μm |
 | Reference wavelength | 1.55 μm | 1.55 μm |
 
-Core는 Si(n = 3.47), Cladding은 SiO₂(n = 1.444)로 설정하였습니다. 재료 굴절률은 상수로 가정하였고, 기본 분석에서 전파 손실은 2 dB/cm로 설정하였습니다. 분석 환경은 Python, Jupyter Notebook, PhotonForge 2.2.0 및 Tidy3D Local Mode Solver입니다.
+Core는 Si(n = 3.47), Cladding은 SiO₂(n = 1.444)로 설정하였습니다. 재료 굴절률은 상수로 가정하였고, 기본 분석에서 전파 손실은 2 dB/cm로 설정하였습니다. 분석 환경은 Python, Jupyter Notebook, PhotonForge 2.2.0 및 Tidy3D Mode Solver입니다.
 
 기존 구조의 Layout은 다음과 같습니다.
 
